@@ -1,9 +1,10 @@
 import { StyleProvider } from "@ant-design/cssinjs";
 import { ConfigProvider, Button, Space, FloatButton } from "antd";
 import TableComponent from "./component/TableComponent";
+import Dashboard from "./Page/Dashboard";
 function App() {
   return (
-    <div>
+    <div className="ant-app">
       <StyleProvider layer>
         <ConfigProvider
           theme={{
@@ -13,7 +14,8 @@ function App() {
             },
           }}
         >
-          <TableComponent />
+          {/* <TableComponent /> */}
+          <Dashboard />
         </ConfigProvider>
       </StyleProvider>
     </div>
