@@ -1,0 +1,8 @@
+/* 1. Define the layer order (The last one is the strongest) */
+@layer theme, base, antd, components, utilities;
+
+/* 2. Import Tailwind v4 parts into their respective layers */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
