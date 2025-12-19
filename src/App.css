@@ -1,30 +1,41 @@
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-/* 1. Define the layer order (The last one is the strongest) */
+
 @layer theme, base, antd, components, utilities;
 
-/* 2. Import Tailwind v4 parts into their respective layers */
+/* Tailwind core */
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
+
+/* Ant Design (REQUIRED) */
+@import "antd/dist/reset.css" layer(antd);
+
+/* Tailwind utilities */
 @import "tailwindcss/utilities.css" layer(utilities);
 
-.ant-table-thead > tr > th {
-  @apply bg-gray-200/10 text-black font-medium text-center;
+/* Component styles */
+@layer components {
+  .ant-table-thead > tr > th {
+    @apply bg-gray-200/10 text-black font-medium text-center;
+  }
+
+  .ant-table-tbody > tr > td {
+    @apply bg-slate-50 text-center py-2;
+  }
+
+  .ant-table-tbody > tr:hover > td {
+    @apply bg-neutral-100 text-black;
+  }
 }
 
- .ant-table-tbody > tr > td {
-  @apply bg-slate-50 text-center py-2;
-} 
-
-.ant-table-tbody > tr:hover > td {
-  @apply bg-neutral-100 text-black;
-}
+/* Theme tokens */
 @theme {
   --font-sans: "Hanken Grotesk", "Inter", system-ui, sans-serif;
 }
 
+/* Global font override (AntD-safe) */
 html,
 body,
 #root,
 .ant-app {
-  @apply font-sans;
-} */
+  font-family: var(--font-sans);
+}

@@ -15,7 +15,7 @@ function TableComponent() {
     try {
       const res = await fetch("https://dummyjson.com/products");
       const { products } = await res.json();
-      console.log(products);
+
       setProductsData(products);
     } catch (err) {
       console.log(err);
