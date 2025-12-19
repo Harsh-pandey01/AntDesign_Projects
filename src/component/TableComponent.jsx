@@ -33,11 +33,11 @@ function TableComponent() {
   return (
     <div className="px-2 py-2 min-w-fit w-full ">
       <Flex className=" px-2 h-full w-full" vertical>
-        <Flex justify="md:flex-end" className="my-2 ">
+        {/* <Flex justify="md:flex-end" className="my-2 ">
           <Button className="bg-blue-500 text-white" icon={<ProductOutlined />}>
             Add Product
           </Button>
-        </Flex>
+        </Flex> */}
         <div className="mt-2">
           {!filteredData.length ? (
             <div className="flex items-center justify-center">
